@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohdan Bodenkov — Full-Stack Developer, Websites &amp; AI Tools</title>
+<meta name="description" content="Bohdan Bodenkov builds fast, converting websites and AI-powered tools. Browse three fictional demo builds — a roofing company, an HVAC service, and a med spa — used to show design and engineering quality.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bohdan Bodenkov — Full-Stack Developer">
+<meta property="og:description" content="Fast, converting websites and AI-powered tools. Three fictional demo builds inside — roofing, HVAC, and med spa.">
+<meta property="og:image" content="thumbs/roofing.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B0C0E'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' font-weight='700' fill='%237C8CFF' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0C0E;
+    --bg-2:#141519;
+    --surface:#15171B;
+    --ink:#F4F2ED;
+    --muted:#9CA2AC;
+    --muted-2:#6E7481;
+    --line:rgba(244,242,237,.12);
+    --line-strong:rgba(244,242,237,.22);
+    --accent:#8C93FF;
+    --accent-ink:#0B0C0E;
+    --radius:6px;
+    --maxw:1120px;
+    --font-display:'Fraunces',Georgia,serif;
+    --font-body:'Inter',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    font-size:100%;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:1rem;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{
+    font-family:var(--font-display);
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  p{margin:0;}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  .skip-link{
+    position:absolute;left:-999px;top:auto;
+    background:var(--accent);color:var(--accent-ink);
+    padding:.75em 1.25em;border-radius:var(--radius);
+    font-weight:600;z-index:200;
+  }
+  .skip-link:focus{left:16px;top:16px;}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  /* ===== Header ===== */
+  header.site{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6em;
+    font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 3px rgba(140,147,255,.18);
+  }
+  header.site h1{
+    font-size:clamp(2.6rem,2.05rem + 2.3vw,4.4rem);
+    max-width:14ch;
+  }
+  header.site .role{
+    font-family:var(--font-display);font-style:italic;font-weight:500;
+    color:var(--accent);
+    font-size:clamp(1.15rem,1rem + .6vw,1.5rem);
+    margin-top:6px;
+  }
+  header.site .lede{
+    max-width:56ch;margin-top:22px;
+    font-size:clamp(1.02rem,.97rem + .2vw,1.2rem);
+    color:var(--muted);
+  }
+  .header-links{
+    display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.55em;
+    padding:.85em 1.3em;border-radius:var(--radius);
+    font-weight:600;font-size:.95rem;text-decoration:none;
+    border:1px solid var(--line-strong);
+    transition:border-color .15s ease,background .15s ease,transform .15s ease;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .btn-primary:hover{background:#A3A9FF;border-color:#A3A9FF;}
+  .btn-ghost{color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--line-strong);background:var(--surface);}
+  @media(prefers-reduced-motion:no-preference){
+    .btn:hover{transform:translateY(-1px);}
+  }
+  .btn svg{width:16px;height:16px;flex:none;}
+
+  /* ===== Demo notice ===== */
+  .demo-notice{
+    padding:36px 0;border-bottom:1px solid var(--line);
+  }
+  .demo-notice p{
+    max-width:70ch;color:var(--muted);font-size:.95rem;line-height:1.7;
+  }
+  .demo-notice strong{color:var(--ink);font-weight:600;}
+
+  /* ===== Work section ===== */
+  .work{padding:64px 0 96px;}
+  .work-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+    flex-wrap:wrap;margin-bottom:40px;
+  }
+  .work-head h2{font-size:clamp(1.5rem,1.3rem + .8vw,2rem);}
+  .work-head span{color:var(--muted-2);font-family:var(--font-mono);font-size:.8rem;letter-spacing:.04em;}
+
+  .project-list{list-style:none;margin:0;padding:0;}
+  .project{
+    border-top:1px solid var(--line);
+    padding:44px 0;
+  }
+  .project:last-child{border-bottom:1px solid var(--line);}
+  .project-link{
+    display:flex;flex-direction:column;gap:28px;
+    text-decoration:none;color:inherit;
+    border-radius:var(--radius);
+  }
+  @media(min-width:820px){
+    .project-link{flex-direction:row;align-items:center;gap:48px;}
+    .project:nth-child(even) .project-link{flex-direction:row-reverse;}
+  }
+  .project-thumb{
+    flex:0 0 auto;width:100%;
+    border:1px solid var(--line-strong);border-radius:var(--radius);
+    overflow:hidden;background:var(--surface);
+  }
+  @media(min-width:820px){.project-thumb{width:46%;}}
+  .project-thumb img{
+    width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .project-link:hover .project-thumb img,.project-link:focus-visible .project-thumb img{transform:scale(1.04);}
+  }
+  .project-body{flex:1 1 auto;min-width:0;}
+  .project-index{
+    display:block;font-family:var(--font-mono);font-size:.8rem;color:var(--muted-2);
+    letter-spacing:.06em;margin-bottom:14px;
+  }
+  .project-name{
+    font-size:clamp(1.5rem,1.3rem + 1vw,2.1rem);
+  }
+  .project-meta{
+    font-family:var(--font-mono);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent);margin-top:10px;
+  }
+  .project-angle{
+    color:var(--muted);margin-top:14px;max-width:46ch;line-height:1.65;
+  }
+  .project-cta{
+    display:inline-flex;align-items:center;gap:.5em;
+    margin-top:22px;font-weight:600;font-size:.95rem;
+    border-bottom:1px solid var(--line-strong);padding-bottom:2px;
+  }
+  .project-link:hover .project-cta,.project-link:focus-visible .project-cta{border-color:var(--accent);color:var(--accent);}
+  .project-cta svg{width:15px;height:15px;transition:transform .2s ease;}
+  @media(prefers-reduced-motion:no-preference){
+    .project-link:hover .project-cta svg,.project-link:focus-visible .project-cta svg{transform:translateX(3px);}
+  }
+
+  /* ===== Footer ===== */
+  footer.site{
+    border-top:1px solid var(--line);
+    padding:40px 0 56px;
+  }
+  .footer-row{
+    display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;
+    font-size:.85rem;color:var(--muted-2);
+  }
+  footer.site a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
+  footer.site a:hover{color:var(--ink);}
+
+  @media(max-width:480px){
+    header.site{padding:64px 0 44px;}
+    .work{padding:48px 0 64px;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{
+      animation-duration:.001ms !important;animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="container">
+    <span class="eyebrow">Available for new projects</span>
+    <h1>Bohdan Bodenkov</h1>
+    <p class="role">Full&#8209;stack developer</p>
+    <p class="lede">I build fast, converting websites and AI&#8209;powered tools — from first line of copy to the code that ships it.</p>
+    <div class="header-links">
+      <a class="btn btn-primary" href="https://github.com/bohdan-bodenkov" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="demo-notice">
+    <div class="container">
+      <p><strong>All three businesses below are fictional.</strong> Ironclad Roofing, Meridian Air, and Lumière Aesthetics were designed and built as demonstrations — invented names, invented license numbers, 555 phone numbers — to show what a real client project looks like end to end.</p>
+    </div>
+  </div>
+
+  <section class="work" aria-labelledby="work-heading">
+    <div class="container">
+      <div class="work-head">
+        <h2 id="work-heading">Demo builds</h2>
+        <span>03 single-file landing pages</span>
+      </div>
+
+      <ul class="project-list">
+        <li class="project">
+          <a class="project-link" href="roofing/">
+            <span class="project-thumb">
+              <img src="thumbs/roofing.jpg" width="1280" height="800" loading="lazy" alt="Hero section of the Ironclad Roofing demo site, showing a roofer at work and a headline about hail damage and insurance claims">
+            </span>
+            <span class="project-body">
+              <span class="project-index">01 — Roofing</span>
+              <h3 class="project-name">Ironclad Roofing</h3>
+              <span class="project-meta">Storm-damage roofing · Austin, TX</span>
+              <span class="project-angle">Sells the insurance claim, not just the roof — documenting hail damage and fighting the adjuster on the homeowner's behalf.</span>
+              <span class="project-cta">View live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+            </span>
+          </a>
+        </li>
+
+        <li class="project">
+          <a class="project-link" href="hvac/">
+            <span class="project-thumb">
+              <img src="thumbs/hvac.jpg" width="1280" height="800" loading="lazy" alt="Hero section of the Meridian Air demo site, showing a technician servicing an AC unit and a 24/7 emergency dispatch headline">
+            </span>
+            <span class="project-body">
+              <span class="project-index">02 — HVAC</span>
+              <h3 class="project-name">Meridian Air</h3>
+              <span class="project-meta">24/7 emergency AC repair · Phoenix, AZ</span>
+              <span class="project-angle">Sells speed first, then converts one-off emergency calls into recurring membership plans.</span>
+              <span class="project-cta">View live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+            </span>
+          </a>
+        </li>
+
+        <li class="project">
+          <a class="project-link" href="medspa/">
+            <span class="project-thumb">
+              <img src="thumbs/medspa.jpg" width="1280" height="800" loading="lazy" alt="Hero section of the Lumière Aesthetics demo site, showing a minimalist treatment space and a headline about aesthetic medicine practiced with restraint">
+            </span>
+            <span class="project-body">
+              <span class="project-index">03 — Med Spa</span>
+              <h3 class="project-name">Lumière Aesthetics</h3>
+              <span class="project-meta">Physician-led injectables &amp; skin · Scottsdale, AZ</span>
+              <span class="project-angle">Sells restraint and clinical trust over trend — a physician-led practice, not a med-spa chain.</span>
+              <span class="project-cta">View live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-row">
+      <span>&copy; 2026 Bohdan Bodenkov.</span>
+      <span><a href="https://github.com/bohdan-bodenkov" target="_blank" rel="noopener">github.com/bohdan-bodenkov</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
